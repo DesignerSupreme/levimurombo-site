@@ -4,7 +4,7 @@
 
 Checks: missing image references, em dashes, page errors, failed requests,
 horizontal overflow at 1440 / 768 / 390 px, hero fits above the fold, showreel
-advances, every project card and index row opening the right case study, terminal and command palette, reduced motion.
+advances, every project card and index row opening the right case study, terminal and command palette, reduced motion, project brief flow.
 Exits with code 1 if anything fails. Screenshots go to tools/out/.
 """
 import asyncio, os, re, subprocess, sys, time
@@ -31,6 +31,10 @@ missing = sorted(r for r in refs if not os.path.exists(os.path.join(ROOT, r)))
 check(not missing, 'image references resolve %s' % (missing[:5] or ''))
 check(chr(0x2014) not in html, 'no em dashes in index.html')
 check(html.lstrip().lower().startswith('<!doctype html>'), 'index.html is a full document')
+for extra in ('brief.html', 'api/brief.js', 'cv.html'):
+    fp = os.path.join(ROOT, extra)
+    check(os.path.exists(fp) and chr(0x2014) not in open(fp, encoding='utf-8').read(), 'no em dashes in %s' % extra)
+check('href="brief.html"' in html, 'contact section links to the project brief')
 
 # ---------- browser checks ----------
 try:
@@ -129,6 +133,32 @@ async def main():
         await pg.wait_for_timeout(1200)
         st = await pg.evaluate("[getComputedStyle(document.getElementById('loader')).display, document.getElementById('encN').textContent===document.getElementById('encT').textContent]")
         check(st[0] == 'none' and st[1], 'reduced motion: no loader, 3D shown fully built')
+        # Project brief: loads clean, blocks an empty step, walks to review, posts a valid payload.
+        for w, h, mob in [(1440, 900, False), (390, 844, True)]:
+            pg = await b.new_page(viewport={'width': w, 'height': h}, is_mobile=mob, has_touch=mob)
+            errs, got = [], {}
+            pg.on('pageerror', lambda e: errs.append(str(e)))
+            async def fake(route):
+                got['body'] = route.request.post_data
+                await route.fulfill(status=200, body='{"ok":true}', content_type='application/json')
+            await pg.route('**/api/brief', fake)
+            await pg.goto('http://localhost:%d/brief.html' % PORT)
+            await pg.wait_for_timeout(500)
+            await pg.click('#next')
+            blocked = await pg.locator('.f.bad').count() >= 2
+            await pg.fill('#f-name', 'QA Test'); await pg.fill('#f-email', 'qa@example.com'); await pg.click('#next')
+            await pg.click('.card[data-o="logo"]'); await pg.fill('#f-brandName', 'QA Brand'); await pg.fill('#f-what', 'Testing'); await pg.click('#next')
+            await pg.click('[data-r="logoKind"][data-o="Brand new"]'); await pg.click('#next')
+            await pg.click('#next')
+            on_review = (await pg.inner_text('#sh')).strip().lower() == 'review'
+            sw = await pg.evaluate('document.documentElement.scrollWidth')
+            await pg.wait_for_timeout(3600)
+            await pg.click('#next'); await pg.wait_for_timeout(800)
+            sent = '"QA Brand"' in got.get('body', '') and await pg.locator('.result').count() == 1
+            check(blocked and on_review and sent, '%dpx brief: required fields enforced, reaches review, sends' % w)
+            check(sw <= w and not errs, '%dpx brief: no overflow or page errors %s' % (w, errs[:2] or ''))
+            await pg.evaluate('try{localStorage.clear()}catch(e){}')
+            await pg.close()
         await b.close()
 
 try:

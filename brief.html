@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0D0B">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://www.levimurombo.space/brief">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Start a project · Levison Murombo</title>
+<meta name="description" content="Project brief for a logo, website or 3D work with Levison T. Murombo, designer and art director in Harare. Takes about ten minutes.">
+<meta property="og:title" content="Start a project with Levison Murombo">
+<meta property="og:description" content="A short brief for logos, websites and 3D. Links and images welcome.">
+<meta property="og:image" content="https://www.levimurombo.space/og.jpg">
+<meta property="og:url" content="https://www.levimurombo.space/brief">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Project brief. Static page; submissions go to /api/brief (Vercel function) which emails Levi. */
+:root{--bg:#0E0D0B;--bg-2:#181612;--bg-3:#211E19;--ink:#F1ECE2;--mute:#9A9488;--line:#2B2823;--zuva:#F4B52C;--on-zuva:#14110A;--ok:#7CFC9A;--err:#FF8A6B;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--f-serif:"Instrument Serif",Georgia,serif;--f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--zuva);outline-offset:3px}
+::selection{background:var(--zuva);color:var(--on-zuva)}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;text-transform:none;color:var(--zuva)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(18px,env(safe-area-inset-right,0px)) 14px max(18px,env(safe-area-inset-left,0px));background:rgba(14,13,11,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--f-display);font-weight:800;font-size:1.3rem;letter-spacing:.01em;text-transform:uppercase;text-decoration:none}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--zuva);transform-origin:0 50%;transform:scaleX(0);transition:transform .7s var(--ease)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:999px;border:1px solid var(--ink);font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;background:transparent;cursor:pointer;text-decoration:none;transition:background .3s,color .3s,border-color .3s,transform .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--zuva);color:var(--on-zuva);border-color:var(--zuva)}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.btn.sm{padding:10px 16px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.tbtn{background:none;border:0;padding:6px 0;cursor:pointer;color:var(--mute);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+.tbtn:hover{color:var(--zuva)}
+
+/* Layout */
+.shell{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(18px,env(safe-area-inset-right,0px)) 120px max(18px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.intro{grid-column:1/-1}
+.intro h1{margin:10px 0 0;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(3.6rem,12vw,10rem);line-height:.82;letter-spacing:-.015em}
+.intro h1 .serif{font-size:.8em}
+.intro p{margin:18px 0 0;max-width:58ch;color:var(--mute);font-size:1.08rem}
+.intro p b{color:var(--ink);font-weight:500}
+
+.rail{position:sticky;top:90px;align-self:start}
+.rail ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rail li button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:6px;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--mute);transition:color .3s}
+.rail li button[disabled]{cursor:default;opacity:.45}
+.rail li button .n{font-family:var(--f-mono);font-size:.7rem}
+.rail li button .t{font-family:var(--f-display);font-weight:700;text-transform:uppercase;font-size:1.25rem;line-height:1}
+.rail li button .d{width:8px;height:8px;border-radius:50%;border:1px solid currentColor}
+.rail li button.done .d{background:var(--ok);border-color:var(--ok)}
+.rail li button[aria-current="step"]{color:var(--ink)}
+.rail li button[aria-current="step"] .d{background:var(--zuva);border-color:var(--zuva)}
+.rail .note{margin:18px 0 0;font-size:.85rem;color:var(--mute)}
+
+/* Stage */
+.stage{min-width:0}
+.step{animation:in .6s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.step-h{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.step-h .n{font-family:var(--f-mono);font-size:.72rem;color:var(--zuva)}
+.step-h h2{margin:0;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,6vw,4.6rem);line-height:.88}
+.step-h p{flex-basis:100%;margin:6px 0 0;color:var(--mute);max-width:60ch}
+.grp{margin-top:34px}
+.grp>h3{margin:0 0 4px;font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--zuva)}
+.grp>p.hint{margin:0 0 6px;color:var(--mute);font-size:.92rem}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.f{grid-column:span 2;padding:18px 0 4px;min-width:0}
+.f.half{grid-column:span 1}
+.f>label,.f>.lab{display:block;font-size:1rem;font-weight:500;margin-bottom:8px}
+.f .req{color:var(--zuva);margin-left:4px}
+.f .help{display:block;color:var(--mute);font-size:.86rem;margin:-4px 0 8px}
+.in{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0 12px;font-size:1.1rem;border-radius:0;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.in::placeholder{color:#5f5a51}
+.in:hover{border-color:#4a453d}
+.in:focus{outline:none;border-color:var(--zuva)}
+textarea.in{min-height:96px;resize:vertical;line-height:1.5}
+select.in{cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 8px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:28px}
+select.in option{background:var(--bg-2);color:var(--ink)}
+input[type=date].in{color-scheme:dark}
+.f.bad .in{border-color:var(--err)}
+.err{display:block;color:var(--err);font-size:.86rem;margin-top:6px}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg-2);border-radius:999px;padding:10px 16px;cursor:pointer;font-size:.96rem;line-height:1.2;transition:border-color .25s,background .25s,color .25s;text-align:left}
+.chip:hover{border-color:#5a554c}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{background:var(--zuva);border-color:var(--zuva);color:var(--on-zuva)}
+
+/* Project cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{position:relative;text-align:left;border:1px solid var(--line);background:var(--bg-2);border-radius:18px;padding:20px 20px 22px;cursor:pointer;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
+.card:hover{border-color:#5a554c;transform:translateY(-3px)}
+.card .k{font-family:var(--f-mono);font-size:.7rem;color:var(--mute)}
+.card b{display:block;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:.86}
+.card span.s{display:block;color:var(--mute);font-size:.92rem;margin-top:6px}
+.card .tick{position:absolute;top:16px;right:16px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.card .tick svg{opacity:0;transition:opacity .2s}
+.card[aria-pressed="true"]{background:var(--zuva);border-color:var(--zuva);color:var(--on-zuva)}
+.card[aria-pressed="true"] .k,.card[aria-pressed="true"] span.s{color:rgba(20,17,10,.7)}
+.card[aria-pressed="true"] .tick{background:var(--on-zuva);border-color:var(--on-zuva)}
+.card[aria-pressed="true"] .tick svg{opacity:1}
+
+/* References */
+.refs{display:grid;gap:12px}
+.ref{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px 18px;align-items:end;padding:12px 14px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+.ref .in{font-size:1rem;padding:8px 0 10px}
+.ref .mini{display:block;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ref .x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;color:var(--mute)}
+.ref .x:hover{border-color:var(--err);color:var(--err)}
+.ref .err{grid-column:1/-1;margin-top:0}
+
+/* Uploads */
+.f>label.drop,.drop{position:relative;display:grid;place-items:center;text-align:center;gap:6px;padding:28px 18px;border:1px dashed #4a453d;border-radius:16px;background:var(--bg-2);cursor:pointer;transition:border-color .3s,background .3s}
+.drop:hover,.drop.over{border-color:var(--zuva);background:var(--bg-3)}
+.drop b{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:1.5rem;line-height:1}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.th{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-2);display:flex;flex-direction:column}
+.th .pic{position:relative;aspect-ratio:4/3;background:#0a0908 center/contain no-repeat;display:grid;place-items:center}
+.th .pic .doc{font-family:var(--f-mono);font-size:.8rem;color:var(--mute)}
+.th .pic button{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(14,13,11,.8);cursor:pointer;display:grid;place-items:center}
+.th .pic button:hover{background:var(--err);color:var(--on-zuva)}
+.th input{border:0;border-top:1px solid var(--line);background:transparent;padding:9px 10px;font-size:.86rem;width:100%}
+.th input:focus{outline:none;background:var(--bg-3)}
+.th .nm{padding:6px 10px 0;font-size:.72rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:.8rem;color:var(--mute)}
+.meter i{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden;max-width:220px}
+.meter i b{display:block;height:100%;background:var(--zuva);width:0;transition:width .5s var(--ease)}
+.busy{font-size:.86rem;color:var(--mute);margin-top:8px}
+
+/* Budget */
+.budget{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.budget .cur{font-family:var(--f-display);font-weight:800;font-size:1.6rem}
+.budget .in{max-width:240px}
+.check{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:.96rem;color:var(--mute)}
+.check input{width:18px;height:18px;accent-color:var(--zuva)}
+
+/* Nav */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.nav .saved{font-size:.8rem;color:var(--mute)}
+.nav .r{display:flex;gap:10px;margin-left:auto}
+
+/* Review */
+.rv{margin-top:26px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rv+.rv{margin-top:14px}
+.rv-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.rv-h h3{margin:0;font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:1.5rem;line-height:1}
+.rv dl{margin:0;padding:6px 18px 14px}
+.rv dl div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rv dl div:last-child{border-bottom:0}
+.rv dt{color:var(--mute);font-size:.92rem}
+.rv dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv .mini-th{display:flex;flex-wrap:wrap;gap:6px}
+.rv .mini-th span{width:54px;height:42px;border-radius:6px;background:#0a0908 center/cover no-repeat;border:1px solid var(--line)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Result */
+.result{padding:clamp(30px,6vw,70px) 0 20px}
+.result h2{margin:0;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(3.2rem,10vw,8rem);line-height:.84}
+.result p{max-width:56ch;color:var(--mute);font-size:1.08rem}
+.result .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.alert{margin-top:24px;padding:18px 20px;border:1px solid var(--err);border-radius:14px;background:rgba(255,138,107,.06)}
+.alert p{margin:0 0 12px}
+.alert .row{display:flex;gap:10px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static}
+  .rail ol{display:flex;overflow-x:auto;gap:6px;border:0;scrollbar-width:none;padding-bottom:4px}
+  .rail ol::-webkit-scrollbar{display:none}
+  .rail li{flex:0 0 auto}
+  .rail li button{grid-template-columns:auto auto;border:1px solid var(--line);border-radius:999px;padding:8px 14px;gap:8px}
+  .rail li button .d{display:none}
+  .rail li button .t{font-size:1rem}
+  .rail li button[aria-current="step"]{border-color:var(--zuva)}
+  .rail .note{display:none}
+}
+@media (max-width:640px){
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .f,.f.half{grid-column:span 1}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .card{min-height:0;padding:18px 60px 20px 20px;gap:14px}
+  .ref{grid-template-columns:minmax(0,1fr) auto}
+  .ref .why{grid-column:1/2}
+  .rv dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .nav .r{width:100%}
+  .nav .r .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/">Murombo</a>
+  <a class="btn sm" href="/">← Portfolio</a>
+  <span class="prog" id="prog" aria-hidden="true"></span>
+</header>
+
+<main class="shell">
+  <div class="intro">
+    <span class="mono mute">Project brief</span>
+    <h1>Start a <span class="serif">project.</span></h1>
+    <p>Logos, websites and 3D. Tell me what you're building, add links and pictures of what you like, and I'll come back to you within <b>one working day</b>. Takes about ten minutes, and your answers are saved on this device as you go.</p>
+  </div>
+
+  <nav class="rail" aria-label="Brief steps">
+    <ol id="rail"></ol>
+    <p class="note">Questions with <span class="serif">*</span> are required. Everything else helps.</p>
+  </nav>
+
+  <form class="stage" id="stage" novalidate autocomplete="on">
+    <div id="step"></div>
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input id="hp" name="company_site" tabindex="-1" autocomplete="off"></label></div>
+    <div class="nav" id="nav">
+      <button class="btn" type="button" id="back">← Back</button>
+      <span class="saved mono" id="saved" aria-live="polite"></span>
+      <div class="r"><button class="btn solid" type="submit" id="next">Continue →</button></div>
+    </div>
+  </form>
+</main>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+(function(){
+'use strict';
+var KEY='lm-brief-v1', ENDPOINT='/api/brief', EMAIL='levimurombo@gmail.com', WA='263773766393';
+var MAX_BYTES=3200000, MAX_FILES=24, MAX_EDGE=1600;
+var T0=Date.now();
+var TYPES={logo:'Logo',website:'Website','3d':'3D'};
+
+function refs(p){return [
+  {g:'References',hint:'Links or pictures of work you like. Tell me what you like about each one: that matters more than the link.'},
+  {k:p+'Likes',l:'Things you like',t:'refs'},
+  {k:p+'LikeImgs',l:'Or upload pictures of things you like',t:'files',help:'Screenshots, photos, mood images. Add a short caption to each.'},
+  {k:p+'Dislikes',l:'Things you do not like',t:'refs',help:'Anti-references save a lot of back and forth.'},
+  {k:p+'Competitors',l:'Competitors or brands in your space',t:'textarea',ph:'Names or links, one per line'},
+  {k:p+'BigLink',l:'Big files? Paste a Google Drive, Dropbox or WeTransfer link',t:'url',ph:'https://'}
+]}
+
+var S=[
+  {id:'you',n:'About you',p:'So I know who I am talking to and how to reach you.',f:[
+    {k:'name',l:'Your name',t:'text',req:1,half:1,ac:'name'},
+    {k:'email',l:'Email',t:'email',req:1,half:1,ac:'email'},
+    {k:'whatsapp',l:'WhatsApp number',t:'tel',half:1,ph:'+263 77 000 0000',ac:'tel'},
+    {k:'company',l:'Company or organisation',t:'text',half:1,ac:'organization'},
+    {k:'location',l:'City and country',t:'text',half:1,ph:'Harare, Zimbabwe'},
+    {k:'heard',l:'How did you hear about me?',t:'select',half:1,o:['Instagram','LinkedIn','TikTok','Referral from a friend or client','Google','Saw my work somewhere','Other']}
+  ]},
+  {id:'project',n:'The project',p:'Pick everything you need. Each one adds a short set of questions.',f:[
+    {k:'types',l:'What do you need?',t:'cards',req:1,o:[['logo','Logo','Identity, wordmark, symbol'],['website','Website','Design and build'],['3d','3D','Renders, animation, web 3D']]},
+    {g:'The brand'},
+    {k:'brandName',l:'Brand name, exactly as it should appear',t:'text',req:1,half:1},
+    {k:'tagline',l:'Tagline, if any',t:'text',half:1},
+    {k:'what',l:'What does the business do?',t:'textarea',req:1,ph:'One or two lines is perfect.'},
+    {k:'customers',l:'Who are your customers?',t:'textarea',ph:'Age, location, what they care about.'}
+  ]},
+  {id:'logo',when:'logo',n:'Logo',p:'How the logo should look, feel and work.',f:[
+    {k:'logoKind',l:'New logo or a refresh?',t:'radio',req:1,o:['Brand new','Refresh my current logo']},
+    {k:'logoFeel',l:'Three words it should feel like',t:'text',half:1,ph:'Bold, warm, trusted'},
+    {k:'logoNot',l:'Three words it must never feel like',t:'text',half:1,ph:'Cheap, cold, childish'},
+    {k:'logoStyle',l:'Style you lean towards',t:'chips',o:['Wordmark (name only)','Symbol and name','Emblem or badge','Not sure, guide me']},
+    {k:'logoColours',l:'Colours to use or avoid',t:'text'},
+    {k:'logoUse',l:'Where will it appear?',t:'chips',o:['Social media','Website or app','Signage','Vehicles','Clothing and merch','Embroidery','Print and packaging']},
+    {k:'logoExtras',l:'Anything else with it?',t:'chips',o:['Brand guidelines','Business cards','Letterhead','Social media kit','Email signature']},
+    {k:'logoFiles',l:'Your current logo or brand files',t:'files',help:'Optional. PNG, JPG, SVG or PDF.'}
+  ].concat(refs('logo'))},
+  {id:'website',when:'website',n:'Website',p:'What the site needs to do, and what you already have.',f:[
+    {k:'webCurrent',l:'Current website, if any',t:'url',half:1,ph:'https://'},
+    {k:'webDomain',l:'Domain name',t:'radio',half:1,o:['I have one','I need one','Not sure']},
+    {k:'webHosting',l:'Hosting',t:'radio',o:['I have hosting','I need hosting','Not sure']},
+    {k:'webGoal',l:'Main job of the site',t:'chips',o:['Get enquiries and leads','Sell products online','Take bookings','Show my work','Share information']},
+    {k:'webPages',l:'Pages you think you need',t:'chips',o:['Home','About','Services','Portfolio or gallery','Shop','Blog or news','Contact','FAQ']},
+    {k:'webPagesOther',l:'Other pages',t:'text'},
+    {k:'webFeatures',l:'Features',t:'chips',o:['WhatsApp chat button','Contact or quote form','Online payments (Paynow, EcoCash, cards)','Booking calendar','Content I can edit myself','Newsletter sign-up','More than one language']},
+    {g:'Content'},
+    {k:'webCopy',l:'Text for the pages',t:'radio',half:1,o:['Ready','Partly ready','I need help']},
+    {k:'webPhotos',l:'Photos and images',t:'radio',half:1,o:['Ready','Partly ready','I need help']},
+    {k:'webBrand',l:'Logo and brand colours',t:'radio',half:1,o:['I have them','I need them too']},
+    {k:'webCare',l:'Ongoing updates and care after launch?',t:'radio',half:1,o:['Yes','No','Not sure']},
+    {k:'webFiles',l:'Upload your logo, brand guide or content',t:'files',help:'Optional.'}
+  ].concat(refs('web'))},
+  {id:'3d',when:'3d',n:'3D',p:'What we are making, what it is for and what you can give me to work from.',f:[
+    {k:'tdWhat',l:'What is it?',t:'chips',req:1,o:['Product render','Space, interior or expo stand','Building or architecture','Character or mascot','3D for a website','Something else']},
+    {k:'tdDescribe',l:'Describe it',t:'textarea',ph:'What it is, size, materials, anything I should know.'},
+    {k:'tdOutput',l:'What do you need at the end?',t:'chips',o:['Still images','Animation or video','Interactive 3D on a website','3D model file']},
+    {k:'tdStills',l:'If stills: how many?',t:'text',half:1,ph:'e.g. 5 angles'},
+    {k:'tdAnim',l:'If animation: length and shape',t:'text',half:1,ph:'e.g. 15 s, 9:16 for Reels'},
+    {k:'tdUse',l:'Where will it be used?',t:'chips',o:['Social media','Website','Print','Presentations and pitches','LED screens and events']},
+    {k:'tdStyle',l:'Look',t:'radio',o:['Photoreal','Stylised','Clay or minimal','Not sure']},
+    {k:'tdMatch',l:'Brand colours or materials it must match',t:'text'},
+    {k:'tdFiles',l:'Source material',t:'files',help:'Photos, sketches, plans, dimensions. CAD or large files go in the link below.'}
+  ].concat(refs('td'))},
+  {id:'timing',n:'Time and budget',p:'Rough is fine. It helps me plan and suggest the right scope.',f:'dyn'},
+  {id:'review',n:'Review',p:'Check everything, then send it over.',f:[]}
+];
+
+/* ---------- state ---------- */
+var st={v:{},files:{},i:0,max:0}, sending=false;
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.v){st.v=sv.v;st.i=sv.i||0;st.max=sv.max||0}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:st.v,i:st.i,max:st.max}))}catch(e){}flashSaved()}
+/* Uploaded files live in IndexedDB so a reload does not lose them. */
+function idb(){return new Promise(function(res,rej){if(!window.indexedDB)return rej();var r=indexedDB.open('lm-brief',1);r.onupgradeneeded=function(){r.result.createObjectStore('f')};r.onsuccess=function(){res(r.result)};r.onerror=rej})}
+function saveFiles(){idb().then(function(db){var tx=db.transaction('f','readwrite');tx.objectStore('f').put(st.files,'files')}).catch(function(){})}
+function loadFiles(){return idb().then(function(db){return new Promise(function(res){var q=db.transaction('f').objectStore('f').get('files');q.onsuccess=function(){res(q.result||{})};q.onerror=function(){res({})}})}).catch(function(){return {}})}
+function clearFiles(){idb().then(function(db){db.transaction('f','readwrite').objectStore('f').delete('files')}).catch(function(){})}
+var svT;function flashSaved(){var el=$('#saved');el.textContent='Saved on this device';clearTimeout(svT);svT=setTimeout(function(){el.textContent=''},1600)}
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function types(){return (st.v.types||[]).filter(function(t){return TYPES[t]})}
+function steps(){var ts=types();return S.filter(function(s){return !s.when||ts.indexOf(s.when)>-1})}
+function fieldsOf(s){
+  if(s.f!=='dyn')return s.f;
+  var out=[{g:'Budget',hint:'In US dollars. A range is fine, for example 300 to 500.'}];
+  types().forEach(function(t){out.push({k:'budget_'+t,l:'Budget for the '+TYPES[t].toLowerCase(),t:'budget'})});
+  return out.concat([
+    {g:'Timeline'},
+    {k:'deadline',l:'Ideal finish date',t:'date',half:1},
+    {k:'deadlineType',l:'Is that date fixed?',t:'radio',half:1,o:['Fixed, there is a launch or event','Flexible']},
+    {k:'deadlineWhy',l:'What is happening on that date?',t:'text',ph:'Launch, event, opening, campaign'},
+    {k:'signoff',l:'Who signs off on the work?',t:'text',ph:'Just me, or names and roles'},
+    {k:'extra',l:'Anything else I should know?',t:'textarea'}
+  ]);
+}
+function allFields(){var o=[];steps().forEach(function(s){fieldsOf(s).forEach(function(f){if(f.k)o.push(f)})});return o}
+function fileBytes(){var n=0,c=0;Object.keys(st.files).forEach(function(k){(st.files[k]||[]).forEach(function(x){n+=x.size;c++})});return {n:n,c:c}}
+function mb(n){return n<1e5?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1)+' MB'}
+
+/* ---------- render ---------- */
+var ICON_X='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6"/></svg>';
+var ICON_T='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="#F4B52C" stroke-width="1.8"/></svg>';
+
+function renderField(f){
+  if(f.g)return '</div></div><div class="grp"><h3>'+esc(f.g)+'</h3>'+(f.hint?'<p class="hint">'+esc(f.hint)+'</p>':'')+'<div class="fields">';
+  var v=st.v[f.k], id='f-'+f.k, req=f.req?'<span class="req" aria-hidden="true">*</span>':'';
+  var help=f.help?'<span class="help" id="h-'+id+'">'+esc(f.help)+'</span>':'';
+  var db=f.help?' aria-describedby="h-'+id+'"':'';
+  var cls='f'+(f.half?' half':''), h='';
+  switch(f.t){
+    case 'text':case 'email':case 'tel':case 'url':case 'date':
+      h='<label for="'+id+'">'+esc(f.l)+req+'</label>'+help+'<input class="in" id="'+id+'" data-k="'+f.k+'" type="'+(f.t==='url'?'url':f.t)+'"'+(f.ph?' placeholder="'+esc(f.ph)+'"':'')+(f.ac?' autocomplete="'+f.ac+'"':'')+(f.t==='url'?' inputmode="url"':'')+(f.req?' aria-required="true"':'')+db+' value="'+esc(v||'')+'">';break;
+    case 'textarea':
+      h='<label for="'+id+'">'+esc(f.l)+req+'</label>'+help+'<textarea class="in" id="'+id+'" data-k="'+f.k+'" rows="3"'+(f.ph?' placeholder="'+esc(f.ph)+'"':'')+(f.req?' aria-required="true"':'')+db+'>'+esc(v||'')+'</textarea>';break;
+    case 'select':
+      h='<label for="'+id+'">'+esc(f.l)+req+'</label>'+help+'<select class="in" id="'+id+'" data-k="'+f.k+'"'+db+'><option value="">Choose one</option>'+f.o.map(function(o){return '<option'+(v===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';break;
+    case 'radio':
+      h='<span class="lab" id="'+id+'">'+esc(f.l)+req+'</span>'+help+'<div class="chips" role="radiogroup" aria-labelledby="'+id+'">'+f.o.map(function(o){return '<button type="button" class="chip" role="radio" data-r="'+f.k+'" data-o="'+esc(o)+'" aria-checked="'+(v===o)+'">'+esc(o)+'</button>'}).join('')+'</div>';break;
+    case 'chips':
+      h='<span class="lab" id="'+id+'">'+esc(f.l)+req+'</span>'+help+'<div class="chips" role="group" aria-labelledby="'+id+'">'+f.o.map(function(o){return '<button type="button" class="chip" data-c="'+f.k+'" data-o="'+esc(o)+'" aria-pressed="'+((v||[]).indexOf(o)>-1)+'">'+esc(o)+'</button>'}).join('')+'</div>';break;
+    case 'cards':
+      h='<span class="lab" id="'+id+'">'+esc(f.l)+req+'</span><div class="cards" role="group" aria-labelledby="'+id+'">'+f.o.map(function(o,i){return '<button type="button" class="card" data-c="'+f.k+'" data-o="'+o[0]+'" aria-pressed="'+((v||[]).indexOf(o[0])>-1)+'"><span class="tick">'+ICON_T+'</span><span class="k">0'+(i+1)+'</span><span><b>'+esc(o[1])+'</b><span class="s">'+esc(o[2])+'</span></span></button>'}).join('')+'</div>';break;
+    case 'refs':
+      var rows=(v&&v.length)?v:[{u:'',w:''}];
+      h='<span class="lab">'+esc(f.l)+'</span>'+help+'<div class="refs" data-refs="'+f.k+'">'+rows.map(function(r,i){return refRow(f.k,r,i)}).join('')+'</div><button type="button" class="tbtn" data-addref="'+f.k+'" style="margin-top:10px">+ Add another link</button>';break;
+    case 'files':
+      h='<span class="lab">'+esc(f.l)+'</span>'+help+'<label class="drop" data-drop="'+f.k+'"><b>Drop images here</b><span class="mute">or tap to choose · paste works too</span><input type="file" multiple accept="image/*,.pdf,.svg" data-file="'+f.k+'" aria-label="'+esc(f.l)+'"></label><div class="busy" data-busy="'+f.k+'" hidden></div><div class="thumbs" data-thumbs="'+f.k+'"></div>';break;
+    case 'budget':
+      var ns=!!st.v[f.k+'_ns'];
+      h='<label for="'+id+'">'+esc(f.l)+'</label><div class="budget"><span class="cur" aria-hidden="true">US$</span><input class="in" id="'+id+'" data-k="'+f.k+'" type="text" inputmode="numeric" placeholder="e.g. 300 to 500" value="'+esc(v||'')+'"'+(ns?' disabled':'')+'><label class="check"><input type="checkbox" data-ns="'+f.k+'"'+(ns?' checked':'')+'> Not sure yet</label></div>';break;
+  }
+  return '<div class="'+cls+'" data-f="'+f.k+'">'+h+'</div>';
+}
+function refRow(k,r,i){
+  return '<div class="ref" data-i="'+i+'"><label><span class="mini">Link</span><input class="in" type="url" inputmode="url" placeholder="https://" data-ru="'+k+'" value="'+esc(r.u)+'" aria-label="Link '+(i+1)+'"></label><label class="why"><span class="mini">What about it?</span><input class="in" type="text" placeholder="The colours, the layout, the feel" data-rw="'+k+'" value="'+esc(r.w)+'" aria-label="What about link '+(i+1)+'"></label><button type="button" class="x" data-delref="'+k+'" aria-label="Remove link '+(i+1)+'">'+ICON_X+'</button></div>';
+}
+
+function renderRail(){
+  var ss=steps();
+  $('#rail').innerHTML=ss.map(function(s,i){
+    var cur=i===st.i, done=i<st.i||i<=st.max&&i!==st.i&&stepValid(s,true);
+    return '<li><button type="button" data-go="'+i+'"'+(cur?' aria-current="step"':'')+(i>st.max?' disabled':'')+' class="'+(done&&!cur?'done':'')+'"><span class="n">0'+(i+1)+'</span><span class="t">'+esc(s.n)+'</span><span class="d"></span></button></li>';
+  }).join('');
+  var cur=$('#rail [aria-current]');if(cur&&cur.scrollIntoView&&innerWidth<900)cur.scrollIntoView({block:'nearest',inline:'center'});
+  $('#prog').style.transform='scaleX('+((st.i+1)/ss.length)+')';
+}
+
+function render(focus){
+  var ss=steps();if(st.i>=ss.length)st.i=ss.length-1;
+  var s=ss[st.i], last=s.id==='review';
+  var h='<section class="step" aria-labelledby="sh"><div class="step-h"><span class="n">Step 0'+(st.i+1)+' of 0'+ss.length+'</span><h2 id="sh" tabindex="-1">'+esc(s.n)+'</h2><p>'+esc(s.p)+'</p></div>';
+  if(last)h+=reviewHTML();
+  else h+='<div class="grp"><div class="fields">'+fieldsOf(s).map(renderField).join('')+'</div></div>';
+  h+='</section>';
+  $('#step').innerHTML=h.replace('<div class="grp"><div class="fields"></div></div>','');
+  $('#back').hidden=st.i===0;
+  $('#next').innerHTML=last?'Send brief →':'Continue →';
+  $('#nav').hidden=false;
+  if(!last)fieldsOf(s).forEach(function(f){if(f.t==='files')drawThumbs(f.k)});
+  renderRail();
+  if(focus){var t=$('#sh');t&&t.focus({preventScroll:true});var anc=innerWidth<900?$('.rail'):$('#stage'),y=anc.getBoundingClientRect().top+scrollY-84;if(scrollY>y)window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+}
+
+/* ---------- inputs ---------- */
+var form=$('#stage');
+form.addEventListener('input',function(e){
+  var t=e.target,k=t.getAttribute('data-k');
+  if(k){st.v[k]=t.value;clearErr(t.closest('.f'));save();return}
+  var ru=t.getAttribute('data-ru')||t.getAttribute('data-rw');
+  if(ru){readRefs(ru);save();var row=t.closest('.ref');var er=row&&row.querySelector('.err');if(er)er.remove()}
+});
+form.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.getAttribute('data-ns')){var k=t.getAttribute('data-ns');st.v[k+'_ns']=t.checked;var inp=document.getElementById('f-'+k);inp.disabled=t.checked;if(t.checked){inp.value='';st.v[k]=''}save()}
+  if(t.getAttribute('data-file')){addFiles(t.getAttribute('data-file'),t.files);t.value=''}
+});
+form.addEventListener('focusout',function(e){
+  var t=e.target;
+  if(t.type==='url'&&t.value&&!/^[a-z]+:\/\//i.test(t.value.trim())&&/\./.test(t.value)){t.value='https://'+t.value.trim();t.dispatchEvent(new Event('input',{bubbles:true}))}
+});
+form.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var r=b.getAttribute('data-r');
+  if(r){var o=b.getAttribute('data-o');st.v[r]=st.v[r]===o?'':o;$$('[data-r="'+r+'"]').forEach(function(x){x.setAttribute('aria-checked',String(x.getAttribute('data-o')===st.v[r]))});clearErr(b.closest('.f'));save();return}
+  var c=b.getAttribute('data-c');
+  if(c){var oo=b.getAttribute('data-o'),a=(st.v[c]||[]).slice(),ix=a.indexOf(oo);if(ix>-1)a.splice(ix,1);else a.push(oo);st.v[c]=a;b.setAttribute('aria-pressed',String(ix<0));clearErr(b.closest('.f'));save();if(c==='types')renderRail();return}
+  var ad=b.getAttribute('data-addref');
+  if(ad){readRefs(ad);var arr=st.v[ad]||[{u:'',w:''}];if(arr.length>=8)return;arr.push({u:'',w:''});st.v[ad]=arr;var box=$('[data-refs="'+ad+'"]');box.innerHTML=arr.map(function(x,i){return refRow(ad,x,i)}).join('');var ins=$$('input[data-ru]',box);ins[ins.length-1].focus();save();return}
+  var dr=b.getAttribute('data-delref');
+  if(dr){readRefs(dr);var a2=st.v[dr]||[];a2.splice(+b.closest('.ref').getAttribute('data-i'),1);if(!a2.length)a2=[{u:'',w:''}];st.v[dr]=a2;$('[data-refs="'+dr+'"]').innerHTML=a2.map(function(x,i){return refRow(dr,x,i)}).join('');save();return}
+  var df=b.getAttribute('data-delfile');
+  if(df){var p=df.split('|');(st.files[p[0]]||[]).splice(+p[1],1);drawThumbs(p[0]);saveFiles();return}
+  var ed=b.getAttribute('data-edit');
+  if(ed){st.i=+ed;save();render(true);return}
+});
+$('#rail').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b||b.disabled)return;var to=+b.getAttribute('data-go');if(to>st.i&&!validate())return;st.i=to;save();render(true)});
+function readRefs(k){var box=$('[data-refs="'+k+'"]');if(!box)return;st.v[k]=$$('.ref',box).map(function(r){return {u:$('[data-ru]',r).value.trim(),w:$('[data-rw]',r).value.trim()}})}
+
+/* ---------- files ---------- */
+['dragover','dragenter'].forEach(function(ev){form.addEventListener(ev,function(e){var d=e.target.closest&&e.target.closest('.drop');if(d){e.preventDefault();d.classList.add('over')}})});
+['dragleave','drop'].forEach(function(ev){form.addEventListener(ev,function(e){var d=e.target.closest&&e.target.closest('.drop');if(d){d.classList.remove('over');if(ev==='drop'){e.preventDefault();addFiles(d.getAttribute('data-drop'),e.dataTransfer.files)}}})});
+document.addEventListener('paste',function(e){
+  var drops=$$('.drop');if(!drops.length||!e.clipboardData)return;
+  var fs=Array.prototype.filter.call(e.clipboardData.files||[],function(f){return /^image\//.test(f.type)});if(!fs.length)return;
+  var a=document.activeElement, target=drops[0];
+  drops.forEach(function(d){var f=d.closest('.f');if(a&&f&&f.contains(a))target=d});
+  e.preventDefault();addFiles(target.getAttribute('data-drop'),fs);
+});
+
+function readB64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(blob)})}
+function readURL(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(blob)})}
+function loadImg(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){res({im:im,u:u})};im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('read'))};im.src=u})}
+function toBlob(cv,type,q){return new Promise(function(res){cv.toBlob(res,type,q)})}
+
+function prep(file){
+  var t=(file.type||'').toLowerCase(), nm=file.name||'image';
+  if(t==='application/pdf'||t==='image/svg+xml'||/\.(pdf|svg)$/i.test(nm)){
+    if(file.size>1500000)return Promise.reject(new Error(nm+' is over 1.5 MB. Put it in the big files link instead.'));
+    return readB64(file).then(function(d){return {name:nm,type:t||(/\.pdf$/i.test(nm)?'application/pdf':'image/svg+xml'),size:file.size,data:d,prev:t==='image/svg+xml'?'data:image/svg+xml;base64,'+d:''}});
+  }
+  if(!/^image\//.test(t))return Promise.reject(new Error(nm+' is not an image or PDF. Use the big files link for other formats.'));
+  if(file.size>25e6)return Promise.reject(new Error(nm+' is too large. Use the big files link.'));
+  return loadImg(file).then(function(o){
+    var w=o.im.naturalWidth,h=o.im.naturalHeight,s=Math.min(1,MAX_EDGE/Math.max(w,h)),cw=Math.max(1,Math.round(w*s)),ch=Math.max(1,Math.round(h*s));
+    var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var ctx=cv.getContext('2d');
+    var alpha=/png|gif|webp/.test(t);
+    function jpeg(){ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#fff';ctx.fillRect(0,0,cw,ch);ctx.globalCompositeOperation='source-over';return toBlob(cv,'image/jpeg',.82)}
+    ctx.drawImage(o.im,0,0,cw,ch);URL.revokeObjectURL(o.u);
+    var p=alpha?toBlob(cv,'image/png').then(function(b){return b&&b.size<=900000?b:jpeg()}):jpeg();
+    return p.then(function(b){
+      if(!b)throw new Error(nm+' could not be read.');
+      if(t==='image/jpeg'&&s===1&&file.size<b.size)b=file;
+      var ext=b.type==='image/png'?'.png':'.jpg', base=nm.replace(/\.[^.]+$/,'');
+      return readB64(b).then(function(d){return {name:base+ext,type:b.type||'image/jpeg',size:b.size,data:d,prev:'data:'+(b.type||'image/jpeg')+';base64,'+d}});
+    });
+  },function(){throw new Error(nm+' could not be opened here. Try a JPG or PNG, or send a screenshot.')});
+}
+
+function addFiles(k,list){
+  var fs=Array.prototype.slice.call(list||[]);if(!fs.length)return;
+  var busy=$('[data-busy="'+k+'"]');busy.hidden=false;busy.textContent='Preparing '+fs.length+' file'+(fs.length>1?'s':'')+'...';
+  var errs=[];
+  fs.reduce(function(p,f){return p.then(function(){
+    var cur=fileBytes();if(cur.c>=MAX_FILES){errs.push('You have reached '+MAX_FILES+' files. Use the big files link for the rest.');return}
+    return prep(f).then(function(x){
+      if(fileBytes().n+x.size>MAX_BYTES){errs.push(x.name+' does not fit in the upload space. Remove something or use the big files link.');return}
+      (st.files[k]=st.files[k]||[]).push({name:x.name,type:x.type,size:x.size,data:x.data,prev:x.prev,cap:''});
+    },function(e){errs.push(e.message)});
+  })},Promise.resolve()).then(function(){
+    busy.hidden=!errs.length;busy.innerHTML=errs.map(function(e){return '<span class="err">'+esc(e)+'</span>'}).join('');
+    drawThumbs(k);saveFiles();say(fs.length-errs.length+' file(s) added');
+  });
+}
+function drawThumbs(k){
+  var box=$('[data-thumbs="'+k+'"]');if(!box)return;var a=st.files[k]||[];
+  box.innerHTML=a.map(function(x,i){
+    var pic=x.prev?'<div class="pic" style="background-image:url('+x.prev+')">':'<div class="pic"><span class="doc">'+esc((x.name.split('.').pop()||'file').toUpperCase())+'</span>';
+    return '<div class="th">'+pic+'<button type="button" data-delfile="'+k+'|'+i+'" aria-label="Remove '+esc(x.name)+'">'+ICON_X+'</button></div><span class="nm">'+esc(x.name)+' · '+mb(x.size)+'</span><input type="text" placeholder="Caption: what is this?" data-cap="'+k+'|'+i+'" value="'+esc(x.cap)+'" aria-label="Caption for '+esc(x.name)+'"></div>';
+  }).join('');
+  var u=fileBytes(), m=box.nextElementSibling;
+  if(!m||!m.classList.contains('meter')){m=document.createElement('div');m.className='meter mono';box.after(m)}
+  m.hidden=!u.c;m.innerHTML='<span>Upload space</span><i><b style="width:'+Math.min(100,u.n/MAX_BYTES*100)+'%"></b></i><span>'+mb(u.n)+' of '+mb(MAX_BYTES)+'</span>';
+}
+form.addEventListener('input',function(e){var c=e.target.getAttribute('data-cap');if(c){var p=c.split('|');var it=(st.files[p[0]]||[])[+p[1]];if(it){it.cap=e.target.value;saveFiles()}}});
+
+/* ---------- validation ---------- */
+function clearErr(f){if(!f)return;f.classList.remove('bad');var e=f.querySelector(':scope > .err');if(e)e.remove()}
+function emptyVal(v){return v==null||v===''||(Array.isArray(v)&&!v.length)}
+function stepValid(s,quiet){
+  var ok=true;
+  if(s.f==='dyn'||!s.f.length)return true;
+  s.f.forEach(function(f){
+    if(!f.k)return;var v=st.v[f.k];
+    if(f.req&&emptyVal(typeof v==='string'?v.trim():v))ok=false;
+    if(f.t==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()))ok=false;
+  });
+  return ok;
+}
+function validate(){
+  var s=steps()[st.i];if(s.id==='review')return true;
+  var first=null;
+  fieldsOf(s).forEach(function(f){
+    if(!f.k)return;var el=$('[data-f="'+f.k+'"]');if(!el)return;clearErr(el);
+    var v=st.v[f.k], msg='';
+    if(f.t==='refs'){readRefs(f.k);(st.v[f.k]||[]).forEach(function(r,i){var row=$$('.ref',el)[i];var o=row.querySelector('.err');if(o)o.remove();if(r.u&&!r.w){row.insertAdjacentHTML('beforeend','<span class="err">Tell me what you like about this one.</span>');if(!first)first=row.querySelector('[data-rw]')}});return}
+    if(f.req&&emptyVal(typeof v==='string'?v.trim():v))msg=f.t==='cards'?'Pick at least one.':(f.t==='radio'||f.t==='chips')?'Choose an option.':'This one is required.';
+    else if(f.t==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()))msg='That email does not look right.';
+    if(msg){el.classList.add('bad');el.insertAdjacentHTML('beforeend','<span class="err" role="alert">'+msg+'</span>');if(!first)first=el.querySelector('input,textarea,select,button')}
+  });
+  if(first){first.focus();say('Please check the highlighted fields.');return false}
+  return true;
+}
+function say(t){$('#live').textContent='';setTimeout(function(){$('#live').textContent=t},30)}
+
+/* ---------- review + payload ---------- */
+function fmt(f,v){
+  if(f.t==='refs')return (v||[]).filter(function(r){return r.u||r.w}).map(function(r){return (r.u||'(no link)')+(r.w?'  ·  '+r.w:'')}).join('\n');
+  if(f.t==='cards')return (v||[]).map(function(t){return TYPES[t]}).join(', ');
+  if(Array.isArray(v))return v.join(', ');
+  if(f.t==='budget'&&st.v[f.k+'_ns'])return 'Not sure yet';
+  if(f.t==='budget'&&v)return 'US$ '+v;
+  if(f.t==='date'&&v){var d=new Date(v+'T12:00:00');return isNaN(d)?v:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+  v=v==null?'':v;return typeof v==='string'?v.trim():String(v);
+}
+function sections(){
+  return steps().filter(function(s){return s.id!=='review'}).map(function(s,si){
+    var items=[];
+    fieldsOf(s).forEach(function(f){
+      if(!f.k)return;
+      if(f.t==='files'){var a=st.files[f.k]||[];if(a.length)items.push({k:f.k,label:f.l,value:a.length+' file'+(a.length>1?'s':''),files:a});return}
+      var val=fmt(f,st.v[f.k]);if(val)items.push({k:f.k,label:f.l,value:val});
+    });
+    return {i:si,title:s.n,items:items};
+  });
+}
+function reviewHTML(){
+  return sections().map(function(sec){
+    return '<div class="rv"><div class="rv-h"><h3>'+esc(sec.title)+'</h3><button type="button" class="tbtn" data-edit="'+sec.i+'">Edit</button></div><dl>'+(sec.items.length?sec.items.map(function(it){
+      var dd=it.files?'<div class="mini-th">'+it.files.map(function(x){return '<span title="'+esc(x.name)+'" style="'+(x.prev?'background-image:url('+x.prev+')':'')+'"></span>'}).join('')+'</div>'+esc(it.value):esc(it.value);
+      return '<div><dt>'+esc(it.label)+'</dt><dd>'+dd+'</dd></div>'}).join(''):'<div><dt>Nothing added</dt><dd></dd></div>')+'</dl></div>';
+  }).join('')+'<p class="mute" style="margin-top:22px;font-size:.92rem">Your brief goes straight to '+EMAIL+'. Your details are only used to reply to you about this project.</p><div id="sendErr"></div>';
+}
+function plain(){
+  return sections().map(function(sec){return '== '+sec.title.toUpperCase()+' ==\n'+sec.items.map(function(it){return it.label+': '+it.value}).join('\n')}).join('\n\n');
+}
+function payload(){
+  var files=[];
+  steps().forEach(function(s){fieldsOf(s).forEach(function(f){if(f.t==='files')(st.files[f.k]||[]).forEach(function(x){files.push({section:s.n,field:f.l,name:x.name,type:x.type,caption:x.cap||'',data:x.data})})})});
+  return {
+    meta:{name:(st.v.name||'').trim(),email:(st.v.email||'').trim(),whatsapp:(st.v.whatsapp||'').trim(),brand:(st.v.brandName||'').trim(),types:types().map(function(t){return TYPES[t]})},
+    sections:sections().map(function(s){return {title:s.title,items:s.items.map(function(it){return {label:it.label,value:it.value}})}}),
+    files:files, hp:$('#hp').value, ms:Date.now()-T0, page:location.href
+  };
+}
+
+/* ---------- send ---------- */
+function send(){
+  if(sending)return;
+  var body=JSON.stringify(payload());
+  if(body.length>4300000){showErr('Your images are a little too large to send together. Remove one or two, or move them to the big files link.',false);return}
+  sending=true;var b=$('#next');b.disabled=true;b.innerHTML='Sending...';$('#sendErr').innerHTML='';
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:body}).then(function(r){
+    return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));return j});
+  }).then(function(){
+    try{localStorage.removeItem(KEY)}catch(e){}clearFiles();
+    done();
+  }).catch(function(){
+    showErr('Something went wrong sending your brief. Nothing is lost: try again, or send it by email or WhatsApp instead.',true);
+  }).then(function(){sending=false;b.disabled=false;b.innerHTML='Send brief →'});
+}
+function showErr(msg,fallback){
+  var txt=plain(), subj='Project brief: '+(st.v.brandName||st.v.name||'new project');
+  var mail='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(txt.slice(0,1800)+(txt.length>1800?'\n\n(continued)':'')+'\n\nI will attach my images to this email.');
+  var wa='https://wa.me/'+WA+'?text='+encodeURIComponent(subj+'\n\n'+txt.slice(0,3000));
+  $('#sendErr').innerHTML='<div class="alert" role="alert"><p>'+esc(msg)+'</p>'+(fallback?'<div class="row"><button class="btn solid sm" type="button" id="retry">Try again</button><a class="btn sm" href="'+esc(mail)+'">Email it instead</a><a class="btn sm" href="'+esc(wa)+'" target="_blank" rel="noopener">Send on WhatsApp</a></div>':'')+'</div>';
+  var r=$('#retry');if(r)r.addEventListener('click',send);
+  $('#sendErr').scrollIntoView({block:'center'});
+}
+function done(){
+  var first=(st.v.name||'').trim().split(/\s+/)[0];
+  $('#nav').hidden=true;$('#rail').innerHTML='';$('#prog').style.transform='scaleX(1)';
+  $('#step').innerHTML='<section class="result step"><span class="mono" style="color:var(--ok)">Brief received</span><h2>Thank you'+(first?', <span class="serif">'+esc(first)+'.</span>':'.')+'</h2><p>Your brief is with me. I will read it properly and reply within one working day with questions, a plan and a quote. If it is urgent, message me on WhatsApp.</p><div class="row"><a class="btn solid" href="/#work">See more work</a><a class="btn" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp me</a></div></section>';
+  st={v:{},files:{},i:0,max:0};
+  var h=$('.result h2');h.setAttribute('tabindex','-1');h.focus({preventScroll:true});window.scrollTo(0,0);
+}
+
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var ss=steps();
+  if(ss[st.i].id==='review'){send();return}
+  if(!validate())return;
+  st.i=Math.min(st.i+1,ss.length-1);st.max=Math.max(st.max,st.i);save();render(true);
+});
+$('#back').addEventListener('click',function(){st.i=Math.max(0,st.i-1);save();render(true)});
+
+render(false);
+loadFiles().then(function(f){if(f&&Object.keys(f).length&&!Object.keys(st.files).length){st.files=f;$$('[data-thumbs]').forEach(function(b){drawThumbs(b.getAttribute('data-thumbs'))});if(steps()[st.i].id==='review')render(false)}});
+})();
+</script>
+</body>
+</html>
