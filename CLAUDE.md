@@ -1,7 +1,7 @@
 # levimurombo.space
 
 Portfolio and CV site for Levison (Levi) T. Murombo, designer and art director in Harare.
-One static page, no build step. Hosted on Vercel from this repo:
+One static page plus a project brief page and one serverless function, no build step. Hosted on Vercel from this repo:
 
 - Push to `main` = live on levimurombo.space in about a minute.
 - Push any other branch = Vercel preview URL (shown in the GitHub commit status / PR checks).
@@ -19,7 +19,7 @@ Ask before anything that publishes, deletes or spends. Previous versions live in
 
 ## Stack (keep it this way)
 
-- Single `index.html`: all CSS in `<head>`, all JS at the end of `<body>`. No framework, no npm, no bundler.
+- Single `index.html` (plus `cv.html`, `brief.html` and `api/brief.js`): all CSS in `<head>`, all JS at the end of `<body>`. No framework, no npm, no bundler.
 - CDN libraries pinned to exact versions: GSAP 3.12.5 + ScrollTrigger (cdnjs), Lenis 1.1.13 (jsdelivr), three.js r128 (cdnjs).
 - Raw WebGL hero shader in `<script type="x-shader/x-fragment" id="fs-hero">`.
 - Fonts from Google Fonts: Big Shoulders Display (variable 100..900), Instrument Sans, Instrument Serif, JetBrains Mono.
@@ -38,6 +38,17 @@ Key JS objects:
 - Reel cards: `<button class="card" data-case="<key>">`. Index rows: `<button data-case="<key>" data-img="img/<slug>.webp">`.
 - Deep links: `levimurombo.space/#<case-key>` opens that case study.
 - `cv.html` (served at `/cv`): one-page CV that prints to PDF. Every fact on it must already be on the main site. Swap for Levi's own PDF when he supplies one.
+
+## Project brief (/brief)
+
+- `brief.html` (served at `/brief`): multi-step client brief for Logo, Website and 3D. Self-contained like `cv.html`, same tokens and fonts, no libraries.
+  Questions live in the `S` array in its script (one object per step, `when` ties a step to a project type). Change questions there.
+  Text answers save to localStorage, uploads to IndexedDB. Images are shrunk in the browser (long edge 1600 px) and capped at 3.2 MB per brief so the request stays under Vercel's 4.5 MB limit.
+- `api/brief.js`: Vercel serverless function (Node, no npm) that emails the brief with images attached through Resend.
+  Env vars in Vercel: `RESEND_API_KEY` (required), `BRIEF_TO` (default levimurombo@gmail.com), `BRIEF_FROM` (a sender on a domain verified in Resend; also turns on the client's copy).
+  Without `BRIEF_FROM`, mail comes from onboarding@resend.dev, which Resend only delivers to the Resend account owner's address.
+- If sending fails, the page offers Email and WhatsApp fallbacks with the brief as text.
+- Linked from the contact section and the command palette. The hero "Start a project" button still goes to `#contact` (qa.py checks this).
 
 ## Adding work
 

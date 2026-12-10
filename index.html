@@ -397,6 +397,9 @@ html.js .loader{display:flex;position:fixed;inset:0;z-index:100;background:var(-
 .lines .k{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 .lines a{font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:600;overflow-wrap:anywhere;min-width:0}
 .lines a:hover{text-decoration:underline;text-underline-offset:4px}
+.c-brief{margin-top:24px;background:var(--on-zuva);color:var(--zuva);border-color:var(--on-zuva)}
+.c-brief::before{background:var(--ink)}
+.c-brief:hover{color:var(--on-zuva);border-color:var(--ink)}
 .copy{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:1px solid var(--on-zuva);background:transparent;color:var(--on-zuva);cursor:pointer;min-width:86px}
 .copy:hover{background:var(--on-zuva);color:var(--zuva)}
 .c-time{margin-top:26px;opacity:.75}
@@ -880,7 +883,7 @@ footer{padding-top:40px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0p
     <span class="mono" style="opacity:.7">07 / Contact</span>
     <h2 id="ct-h" style="margin-top:18px">Let's make it <span class="serif">loud.</span></h2>
     <div class="c-row">
-      <p>Identity, campaign, 3D or a role on your team. Tell me what you're building.</p>
+      <div><p>Identity, campaign, 3D or a role on your team. Tell me what you're building.</p><a class="btn c-brief" href="brief.html">Fill in a project brief <span aria-hidden="true">→</span></a></div>
       <div class="lines">
         <div><span class="k">Email</span><a href="mailto:levimurombo@gmail.com" id="em">levimurombo@gmail.com</a><button class="copy" type="button" data-copy="em" aria-label="Copy email address">Copy</button></div>
         <div><span class="k">Phone</span><a href="tel:+263773766393" id="ph">+263 773 766 393</a><button class="copy" type="button" data-copy="ph" aria-label="Copy phone number">Copy</button></div>
@@ -1513,7 +1516,7 @@ void main(){
   function go2(id){if(lenis)lenis.scrollTo(id,{duration:1.4});else document.querySelector(id).scrollIntoView({behavior:reduce?'auto':'smooth'})}
   var CM=[
     {l:'Selected work',h:'Section',a:function(){go2('#work')}},{l:'The Great Enclosure in 3D',h:'Section',a:function(){go2('#enclosure')}},{l:'NHAKA dial',h:'Section',a:function(){go2('#dial')}},{l:'Brand index',h:'Section',a:function(){go2('#index')}},{l:'The wall',h:'Section',a:function(){go2('#wall')}},{l:'Showreel',h:'Section',a:function(){go2('#motion')}},{l:'Terminal',h:'Section',a:function(){go2('#terminal');setTimeout(function(){$('#tin').focus({preventScroll:true})},1500)}},{l:'About',h:'Section',a:function(){go2('#about')}},{l:'Contact',h:'Section',a:function(){go2('#contact')}},
-    {l:'Copy email address',h:'Action',a:function(){copyText('levimurombo@gmail.com',null)}},{l:'Copy phone number',h:'Action',a:function(){copyText('+263 773 766 393',null)}},{l:'Toggle 3D wireframe',h:'Action',a:function(){ENC.toggleWire&&ENC.toggleWire();go2('#enclosure')}},{l:'Hire Levi',h:'Action',a:function(){go2('#contact')}},{l:'View CV',h:'Action',a:function(){location.href='cv.html'}}
+    {l:'Copy email address',h:'Action',a:function(){copyText('levimurombo@gmail.com',null)}},{l:'Copy phone number',h:'Action',a:function(){copyText('+263 773 766 393',null)}},{l:'Toggle 3D wireframe',h:'Action',a:function(){ENC.toggleWire&&ENC.toggleWire();go2('#enclosure')}},{l:'Hire Levi',h:'Action',a:function(){go2('#contact')}},{l:'Start a project brief',h:'Action',a:function(){location.href='brief.html'}},{l:'View CV',h:'Action',a:function(){location.href='cv.html'}}
   ].concat(ORDER.map(function(k,i){return {l:'Open '+CASES[k].t.join(' '),h:String(i+1).padStart(2,'0'),a:function(){openCase(k)}}}));
   function crender(){var t=cq.value.trim().toLowerCase();cshown=CM.filter(function(c){return c.l.toLowerCase().indexOf(t)>-1});if(csel>=cshown.length)csel=0;clist.innerHTML='';
     if(!cshown.length){var e=document.createElement('li');e.className='empty';e.textContent='No matches. Try "work", "soul" or "email".';clist.appendChild(e);return}
