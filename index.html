@@ -108,6 +108,9 @@ html.js .loader{display:flex;position:fixed;inset:0;z-index:100;background:var(-
 .mnav a{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,12vw,4.4rem);line-height:1;padding:8px 0;border-bottom:1px solid var(--line)}
 .mnav a span{font-family:var(--f-mono);font-size:.72rem;color:var(--zuva);vertical-align:top;margin-right:10px;letter-spacing:.06em}
 
+@media (min-width:1001px) and (max-width:1380px){.status .opt{display:none}.nav ul{gap:16px}}
+.mnav{overflow-y:auto;overscroll-behavior:contain}
+.mnav a:last-child{font-size:clamp(1.5rem,9.2vw,4.4rem)}
 /* Cursor */
 .cur,.cur-ring{display:none}
 @media (hover:hover) and (pointer:fine){
@@ -546,6 +549,7 @@ footer{padding-top:40px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0p
       <li><a href="#terminal" data-scr>Terminal</a></li>
       <li><a href="#about" data-scr>About</a></li>
       <li><a href="#contact" data-scr>Contact</a></li>
+      <li><a href="clients.html" data-scr>Client handover</a></li>
     </ul>
     <div class="status mono">
       <span class="opt">HRE <b id="clock">--:--</b></span>
@@ -557,7 +561,7 @@ footer{padding-top:40px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0p
   </div>
 </header>
 <nav class="mnav" id="mnav" hidden aria-label="Mobile">
-  <a href="#motion"><span>01</span>Reel</a><a href="#work"><span>02</span>Work</a><a href="#enclosure"><span>03</span>3D</a><a href="#index"><span>04</span>Brands</a><a href="#terminal"><span>05</span>Terminal</a><a href="#about"><span>06</span>About</a><a href="#contact"><span>07</span>Contact</a>
+  <a href="#motion"><span>01</span>Reel</a><a href="#work"><span>02</span>Work</a><a href="#enclosure"><span>03</span>3D</a><a href="#index"><span>04</span>Brands</a><a href="#terminal"><span>05</span>Terminal</a><a href="#about"><span>06</span>About</a><a href="#contact"><span>07</span>Contact</a><a href="clients.html"><span>08</span>Client handover</a>
 </nav>
 
 <main id="top">
@@ -1003,7 +1007,7 @@ void main(){
   function onScroll(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?y/h:0)+')';
     navEl.classList.toggle('solid',y>24);var d=y-navY;if(Math.abs(d)>8){navEl.classList.toggle('up',d>0&&y>innerHeight*.7&&$('#mnav').hidden);navY=y}}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
-  var navLinks=$$('#navl a');
+  var navLinks=$$('#navl a[href^="#"]');
   if('IntersectionObserver' in window){
     var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){navLinks.forEach(function(a){if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}})},{rootMargin:'-45% 0px -50% 0px'});
     navLinks.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));s&&sio.observe(s)});
@@ -1515,6 +1519,7 @@ void main(){
   var cmdk=$('#cmdk'),cq=$('#cmdq'),clist=$('#cmdlist'),csel=0,cshown=[],cret=null;
   function go2(id){if(lenis)lenis.scrollTo(id,{duration:1.4});else document.querySelector(id).scrollIntoView({behavior:reduce?'auto':'smooth'})}
   var CM=[
+    {l:'Client handover',h:'Page',a:function(){location.href='clients.html'}},
     {l:'Selected work',h:'Section',a:function(){go2('#work')}},{l:'The Great Enclosure in 3D',h:'Section',a:function(){go2('#enclosure')}},{l:'NHAKA dial',h:'Section',a:function(){go2('#dial')}},{l:'Brand index',h:'Section',a:function(){go2('#index')}},{l:'The wall',h:'Section',a:function(){go2('#wall')}},{l:'Showreel',h:'Section',a:function(){go2('#motion')}},{l:'Terminal',h:'Section',a:function(){go2('#terminal');setTimeout(function(){$('#tin').focus({preventScroll:true})},1500)}},{l:'About',h:'Section',a:function(){go2('#about')}},{l:'Contact',h:'Section',a:function(){go2('#contact')}},
     {l:'Copy email address',h:'Action',a:function(){copyText('levimurombo@gmail.com',null)}},{l:'Copy phone number',h:'Action',a:function(){copyText('+263 773 766 393',null)}},{l:'Toggle 3D wireframe',h:'Action',a:function(){ENC.toggleWire&&ENC.toggleWire();go2('#enclosure')}},{l:'Hire Levi',h:'Action',a:function(){go2('#contact')}},{l:'Start a project brief',h:'Action',a:function(){location.href='brief.html'}},{l:'View CV',h:'Action',a:function(){location.href='cv.html'}}
   ].concat(ORDER.map(function(k,i){return {l:'Open '+CASES[k].t.join(' '),h:String(i+1).padStart(2,'0'),a:function(){openCase(k)}}}));
@@ -1532,7 +1537,7 @@ void main(){
   var mb=$('#menuBtn'),mn=$('#mnav');
   function setMenu(o){mb.setAttribute('aria-expanded',String(o));mn.hidden=!o;mb.textContent=o?'Close':'Menu';if(lenis){o?lenis.stop():lenis.start()}if(o){var f=mn.querySelector('a');f&&f.focus()}}
   mb.addEventListener('click',function(){setMenu(mn.hidden)});
-  $$('a',mn).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();setMenu(false);var id=a.getAttribute('href');setTimeout(function(){go2(id)},30)})});
+  $$('a[href^="#"]',mn).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();setMenu(false);var id=a.getAttribute('href');setTimeout(function(){go2(id)},30)})});
 
   /* ---------- Keyboard ---------- */
   function trap(e,root){var f=$$('button,a[href],input,video[controls]',root).filter(function(x){return !x.disabled&&x.getClientRects().length});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}

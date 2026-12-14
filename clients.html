@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="icon" href="/favicon.svg">
+<title>Client handover · Levison Murombo</title>
+<script>if(location.hash.length>1)document.documentElement.className='loading'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0E0D0B;--bg-2:#181612;--bg-3:#211E19;--ink:#F1ECE2;--mute:#9A9488;--line:#2B2823;--zuva:#F4B52C;--on-zuva:#14110A;--ok:#7CFC9A;--err:#FF8A6B;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--f-serif:"Instrument Serif",Georgia,serif;--f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--zuva);outline-offset:3px}
+::selection{background:var(--zuva);color:var(--on-zuva)}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;text-transform:none;color:var(--zuva)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(18px,env(safe-area-inset-right,0px)) 14px max(18px,env(safe-area-inset-left,0px));background:rgba(14,13,11,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--f-display);font-weight:800;font-size:1.3rem;letter-spacing:.01em;text-transform:uppercase;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:999px;border:1px solid var(--ink);font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;background:transparent;cursor:pointer;text-decoration:none;transition:background .3s,color .3s,border-color .3s,transform .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--zuva);color:var(--on-zuva);border-color:var(--zuva)}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.btn.sm{padding:10px 16px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.intro h1{margin:10px 0 0;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(3.6rem,12vw,10rem);line-height:.82;letter-spacing:-.015em}
+.intro h1 .serif{font-size:.8em}
+.intro p{margin:18px 0 0;max-width:58ch;color:var(--mute);font-size:1.08rem}
+.intro p b{color:var(--ink);font-weight:500}
+
+.in{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0 12px;font-size:1.1rem;border-radius:0;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.in::placeholder{color:#5f5a51}
+.in:hover{border-color:#4a453d}
+.in:focus{outline:none;border-color:var(--zuva)}
+
+body{display:flex;flex-direction:column;min-height:100svh}
+main,footer{width:100%;max-width:1240px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);align-items:center;gap:clamp(28px,5vw,80px);padding-block:clamp(42px,6vw,95px)}
+.intro h1{font-size:clamp(3.6rem,10.1vw,9rem);margin:24px 0 30px}
+.intro h1 .serif{display:inline-block;margin-top:.055em;letter-spacing:-.04em}
+.intro p{max-width:44ch}
+form{display:flex;align-items:center;gap:22px;margin-top:30px}
+form input{min-width:0;flex:1}
+.in::placeholder{color:var(--mute)}
+#msg{font-size:1rem;color:var(--zuva);margin:12px 0;min-height:1.5em}
+footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-block:20px;border-top:1px solid var(--line)}
+footer a{font-size:1rem;text-underline-offset:4px}footer a:hover{color:var(--zuva)}
+figure{width:88%;aspect-ratio:1.38;perspective:1200px;position:relative;margin:auto;transform:rotate(-10deg);isolation:isolate}figure:before,figure:after,i{position:absolute;inset:0;background:#ce8c16;border-radius:5%;content:''}
+figure:before{clip-path:polygon(0 0,35% 0,44% 13%,100% 13%,100% 100%,0 100%)}i{inset:17% 5% 5%;background:#e9e2d2;transform:rotate(5deg);box-shadow:0 0 1em #14110a55}i+i{transform:rotate(-3deg);background:repeating-linear-gradient(#f9f6ef 0 11%,#eae2d6 11% 11.4%)}
+figure:after{inset:24% 0 0;background:linear-gradient(135deg,#ffd45a,var(--zuva) 62%,#eda315);transform-origin:bottom;transform:rotateX(-18deg);box-shadow:0 18px 2em #0004;clip-path:polygon(0 8%,59% 8%,67% 0,100% 0,100% 100%,0 100%,0 8%)}figure b{position:absolute;z-index:1;bottom:5%;left:6%;font-size:clamp(2rem,7vw,9rem);font-family:var(--f-display);font-weight:900;letter-spacing:-.02em;color:var(--on-zuva);line-height:1}
+.loading form,.loading #intro{display:none}.loading #msg{margin-top:20px}
+@media(prefers-reduced-motion:no-preference){figure{animation:in .85s cubic-bezier(.15,.8,.26,1)}i{animation:peek 4s ease-in-out alternate infinite}i+i{animation-delay:.4s}@keyframes in{from{opacity:0;transform:translateY(35px)}}@keyframes peek{to{translate:0 -12%}}}
+
+@media(max-width:760px){
+ main{grid-template-columns:minmax(0,1fr);gap:40px;align-content:center;padding-block:42px 16px}
+ figure{grid-row:1;width:min(52vw,215px)}
+ .intro h1{font-size:clamp(3.2rem,17vw,6.6rem);line-height:.9;margin:12px 0 18px}
+ .intro h1 br{display:none}
+ .intro p{font-size:1rem}
+ form{gap:12px;margin-top:18px}
+ .in{font-size:1rem}
+ .btn.solid{padding:13px 15px}
+}
+@media(max-width:380px){form{flex-direction:column;align-items:stretch}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="bar">
+  <a class="brand" href="/">Murombo</a>
+  <a class="btn sm" href="/">← Portfolio</a>
+</header>
+<main><article class="intro">
+<span class="mono mute">Project access</span>
+<h1>Client <br><span class="serif">handover.</span></h1>
+<p id="intro">Paste the <b>project link or code</b> you received from Levi to open your presentation and files.</p>
+<form id="access"><input class="in" required id="code" aria-label="Project link or code" placeholder="Project link or code" autocomplete="off" spellcheck="false" autocapitalize="none"><button class="btn solid">Open project</button></form>
+<p id="msg" role="status" aria-live="polite"></p><noscript>Enable JavaScript to open the presentation.</noscript></article>
+<figure aria-hidden="true"><i></i><i></i><b>LM.</b></figure></main>
+<footer><span class="mono mute">Need your link?</span><a href="mailto:levimurombo@gmail.com?subject=Project%20link">levimurombo@gmail.com</a></footer>
+<script>
+(function(){
+ const box=document.getElementById('code'), msg=document.getElementById('msg')
+ function error(text){document.documentElement.className=''; msg.textContent=text;box.focus()}
+ document.getElementById('access').onsubmit=e=>{
+  e.preventDefault()
+  const value=box.value.trim().split('#').pop()
+  if(!/^[A-Za-z0-9_-]{22}$/.test(value))return error('Check the link or code and paste it in full.')
+  if(value===location.hash.slice(1))location.reload()
+  else location.hash=value
+ }
+ addEventListener('hashchange',()=>location.reload())
+ async function open(){
+  const token=location.hash.slice(1)
+  if(!token)return
+  if(!/^[A-Za-z0-9_-]{22}$/.test(token))return error('This link is incomplete. Paste the full link from Levi.')
+  msg.textContent='Opening your project…'
+  if(!window.crypto?.subtle)return error('Open your secure link in Safari, Chrome or Firefox.')
+  const bytes=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'=='),x=>x.charCodeAt(0))
+  const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)
+  const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
+  async function load(name){
+   if(!/^[a-z0-9-]+$/.test(name))throw Error('Unknown file')
+   const file=await fetch('handovers/'+id+'/'+name+'.bin',{referrerPolicy:'no-referrer',redirect:'error'})
+   if(!file.ok)throw Error('Missing file')
+   const buf=await file.arrayBuffer()
+   return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:new TextEncoder().encode(name)},key,buf.slice(12))
+  }
+  const content=new TextDecoder().decode(await load('page'))
+  window.loadProjectAsset=load
+  document.open();document.write(content);document.close()
+ }
+ open().catch(()=>error('This presentation could not open. Check your link and connection, or ask Levi for a new link.'))
+})()
+</script></body></html>
