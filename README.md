@@ -2,7 +2,7 @@
 
 Portfolio and CV of Levison T. Murombo, designer and art director, Harare.
 
-Static single-page site: GLSL hero, three.js Great Enclosure, 22 case studies, a working terminal and a command palette. No build step.
+Static site with a live magnetic liquid drawn in raw WebGL2, six featured projects, 22 case studies and a project brief form. No build step, no libraries, no third-party requests.
 
 ## Run locally
 

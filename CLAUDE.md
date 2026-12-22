@@ -1,7 +1,7 @@
 # levimurombo.space
 
 Portfolio and CV site for Levison (Levi) T. Murombo, designer and art director in Harare.
-One static page plus a project brief page and one serverless function, no build step. Hosted on Vercel from this repo:
+One static page plus a CV, a project brief page, a client handover page and one serverless function, no build step. Hosted on Vercel from this repo:
 
 - Push to `main` = live on levimurombo.space in about a minute.
 - Push any other branch = Vercel preview URL (shown in the GitHub commit status / PR checks).
@@ -19,25 +19,25 @@ Ask before anything that publishes, deletes or spends. Previous versions live in
 
 ## Stack (keep it this way)
 
-- Single `index.html` (plus `cv.html`, `brief.html` and `api/brief.js`): all CSS in `<head>`, all JS at the end of `<body>`. No framework, no npm, no bundler.
-- CDN libraries pinned to exact versions: GSAP 3.12.5 + ScrollTrigger (cdnjs), Lenis 1.1.13 (jsdelivr), three.js r128 (cdnjs).
-- Raw WebGL hero shader in `<script type="x-shader/x-fragment" id="fs-hero">`.
-- Fonts from Google Fonts: Big Shoulders Display (variable 100..900), Instrument Sans, Instrument Serif, JetBrains Mono.
+- `index.html`, `cv.html`, `brief.html`, `clients.html`, `404.html` and `api/brief.js`. In each page all CSS is in `<head>` and all JS at the end of `<body>`. No framework, no npm, no bundler, no libraries, no third-party requests.
+- The liquid is raw WebGL2: `makeField(canvas)` in `index.html`. Pass 1 paints the backdrop (headline, project picture, wipe) to a texture. Pass 2 draws the liquid, which reflects or refracts that texture.
+- Fonts are self-hosted in `fonts/`: Unbounded (headings, names) and Onest (text), both variable and subset, licences in `fonts/OFL.txt`. Fonts are cached for a year, so a changed font needs a new file name.
 
 ## Map of index.html
 
-Sections in page order: loader (boot log), nav (blur backing once scrolled), `#hero` (GLSL contour field, image trail, variable-weight headline sized to the viewport height, Start a project and View CV buttons), client marquees, `#motion` (showreel: seven clips, four seconds each, driven by the `CL` list), statement, `#work` (five featured projects: `#lead` is the pinned AURA expo stands feature with the ZITF award, then a pinned horizontal reel of 4 cards), `#enclosure` (three.js Great Enclosure that assembles on scroll), `#dial` (NHAKA dial zoom), `#index` (17 more brands with hover preview), `#wall` (poster wall + lightbox), `#terminal`, numbers, `#about` (bio, lab notes, timeline, tools), `#contact`, footer wordmark. Overlays: `#case` (case study), `#lb` (lightbox), `#cmdk` (command palette, Ctrl/Cmd K).
+Page order: nav (name, Ink / Chrome / Glass switch, links) > `#top` (the stage: headline, then six full-screen projects) > `#work` (all 22 projects) > `#films` (six films) > `#about` > `#contact` and footer. Overlays: `#case` (case study), `#menu` (phone menu).
 
 Key JS objects:
 
-- `CASES`: all 22 case studies. Fields: `t` (title lines), `client`, `scope`, `region`, `desc`, `img` (gallery).
-  Gallery item formats: `['slug']` image, `['slug','full']` full-width image, `['slug','','v','poster-slug']` video.
-  Slugs map to files in `img/` (`img/<slug>.webp`, videos `img/<slug>.mp4`).
-- `ORDER`: the order of the 22 cases (drives numbering "01 / 22" and the terminal `ls`).
-- `C2`: terminal commands. `CM`: command palette entries.
-- Reel cards: `<button class="card" data-case="<key>">`. Index rows: `<button data-case="<key>" data-img="img/<slug>.webp">`.
+- `S`: the seven stage states. `k` case key, `d` and `m` picture for desktop and phone as `[slug, focusX, focusY, zoom]`, `pd` and `pm` where the liquid sits on desktop and phone as `[x, y, size]`. Keep the liquid off logos, faces and text.
+- `C`: all 22 case studies in list order. `t` title, `client`, `scope`, `region`, `desc`, `p` list picture, `img` gallery. Gallery items are `['slug']` for an image or `['slug','poster-slug']` for a film.
+- `DIM` and `ALT`: size and description of every picture, by slug. Both are required for each new picture.
+- `FIN`: the three materials. `target()`: where the liquid goes in each section.
+- Slugs map to files in `img/` (`img/<slug>.webp`, films `img/<slug>.mp4` with poster `img/<slug>.jpg`).
 - Deep links: `levimurombo.space/#<case-key>` opens that case study.
+- `LEVI.state()` and `LEVI.hold(n)` are for tests and screenshots: hold the stage at state n, for example `LEVI.hold(1.5)`. `LEVI.hold(null)` lets go.
 - `cv.html` (served at `/cv`): one-page CV that prints to PDF. Every fact on it must already be on the main site. Swap for Levi's own PDF when he supplies one.
+- `clients.html` (served at `/clients`): opens unlisted, encrypted handovers from `handovers/`. Not indexed.
 
 ## Project brief (/brief)
 
@@ -48,13 +48,13 @@ Key JS objects:
   Env vars in Vercel: `RESEND_API_KEY` (required), `BRIEF_TO` (default levimurombo@gmail.com), `BRIEF_FROM` (a sender on a domain verified in Resend; also turns on the client's copy).
   Without `BRIEF_FROM`, mail comes from onboarding@resend.dev, which Resend only delivers to the Resend account owner's address.
 - If sending fails, the page offers Email and WhatsApp fallbacks with the brief as text.
-- Linked from the contact section and the command palette. The hero "Start a project" button still goes to `#contact` (qa.py checks this).
+- Linked from the contact section. The hero "Start a project" button goes to `#contact` and sits beside "View CV" (qa.py checks this).
 
 ## Adding work
 
 - Images: WebP, long edge 1600 to 2000 px, ideally under 350 KB. Give every `<img>` width and height attributes.
 - Videos: H.264 MP4, silent web cut, under about 6 MB, with a poster image.
-- New case study: add it to `CASES` and `ORDER`, then add a reel card or an index row with a matching `data-case`.
+- New case study: add it to `C`, add its pictures to `DIM` and `ALT`, then add a row to the list in `#work` that links to `#<case-key>`. To feature it, add a state to `S` and a matching `.sl` card in `#top`.
 
 ## Content rules from Levi (non-negotiable)
 
@@ -69,14 +69,22 @@ Key JS objects:
 
 ## Design language
 
-Bold and kinetic (references: dopaminestudio.io, carterogunsola.com). Dark by choice.
-Tokens on `:root`: `--bg #0E0D0B`, `--bg-2 #181612`, `--ink #F1ECE2`, `--mute #9A9488`, `--line #2B2823`, `--zuva #F4B52C` (accent), `--on-zuva #14110A`, `--ok #7CFC9A`.
-Respect `prefers-reduced-motion` (no loader, 3D shown fully built, no smooth scroll). Mobile (390 px) must have no horizontal overflow.
+Quality in one line: it reads like a lab demo you can touch, and the work stays the brightest thing on screen.
+
+- One idea: a black magnetic liquid that reacts to the visitor and mirrors each project. Do not add a second effect.
+- The site is black, white and grey. Colour comes only from the work. Great Zimbabwe appears only inside the NHAKA watch project.
+- Tokens on `:root`: `--bg #050506`, `--surface #121215`, `--text #F4F5F7`, `--muted #A9ABB3`, `--on-text #050506`. Every text pair passes WCAG AA.
+- Spacing, type sizes, radii and timings are tokens too. Use them, no loose values.
+- House rules (from Levi's Unvibe file): no gradients, no uppercase labels above headings, no middot lists, no decorative numbers or lines, no thick side borders, one white main button per screen, interface motion 150 to 400 ms and 16 px at most. The liquid and its wipe are the one exception on motion.
+- Text over a picture always sits on a solid panel.
+- Respect `prefers-reduced-motion` (the liquid holds still, projects cut). Without WebGL2 the page shows the same content as plain pictures.
+- Phones: no horizontal overflow at 390 px, tap targets at least 44 by 44 px.
 
 ## Gotchas
 
-- `[hidden]{display:none!important}` exists because `img,video{display:block}` would otherwise beat the `hidden` attribute.
-- The main script is one big function scope. Search for a `var` name before adding one; a duplicate `lastY` once broke the hide-on-scroll nav.
-- three.js r128 with sRGB output: pass colours through `lin(0xRRGGBB)` or materials render washed out.
-- Headless test browsers render WebGL slowly (2 to 7 FPS). That is the test machine, not the site.
+- `C`, `S`, `DIM` and `ALT` are strict JSON. qa.py parses them, so keep double quotes and no trailing commas.
+- The headline is drawn into WebGL so the liquid can bend it. The real `<h1>` is still in the page for readers and search. Change both `headline()` and the `<h1>`.
+- Resolution drops by itself on slow graphics cards (`tier`). Set `window.__HQ=1` before load to stop that for screenshots.
+- Do not add an opaque, square-cornered layer directly over the fixed canvas. Some Chrome setups then stop painting the canvas under it.
+- Headless test browsers render WebGL slowly. That is the test machine, not the site.
 - `tools/out/` holds QA screenshots and is git-ignored.
